@@ -1,0 +1,651 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artwork - PolkaSloth</title>
+    
+    <!-- Custom Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CUSTOM FONT FACES
+        ============================================ */
+        @font-face {
+            font-family: 'Kiona';
+            src: url('fonts/Kiona-Regular.ttf');
+        }
+
+        @font-face {
+            font-family: 'SimplePrint';
+            src: url('fonts/SimplePrint-Regular.ttf');
+        }
+
+        /* ============================================
+           CSS RESET & BASE
+        ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --text-primary: #f5f5f5;
+            --text-secondary: #888888;
+            --accent: #c9a227;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'DM Sans', sans-serif;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* ============================================
+           CUSTOM CURSOR
+        ============================================ */
+        .cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 8px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.15s var(--ease-out-expo), width 0.3s, height 0.3s, background 0.3s;
+        }
+
+        .cursor-dot.is-hover {
+            width: 48px;
+            height: 48px;
+            background: var(--accent);
+            mix-blend-mode: difference;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           NAVIGATION - Original styling with Kiona + SimplePrint fonts
+        ============================================ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #000000;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo-container a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-container img {
+            height: 45px;
+            object-fit: contain;
+            filter: invert(1) brightness(1.5);
+        }
+
+        .logo-container h1 {
+            font-family: 'Kiona', serif;
+            font-size: 20px;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            gap: 0;
+        }
+
+        nav a {
+            display: inline-block;
+            position: relative;
+            margin-left: 25px;
+            text-decoration: none;
+            font-family: 'SimplePrint', sans-serif;
+            font-weight: bold;
+            color: #ffffff;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+            transform: translateX(4px);
+            color: #e0e0e0;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, #555, #777);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* ============================================
+           MAIN HERO SECTION - First version dark theme
+        ============================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 4rem;
+            padding-top: 6rem;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out-expo) 0.2s forwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title .line {
+            display: block;
+            overflow: hidden;
+        }
+
+        .hero-title .line span {
+            display: block;
+            opacity: 0;
+            transform: translateY(100%);
+            animation: slideUp 1s var(--ease-out-expo) forwards;
+        }
+
+        .hero-title .line:nth-child(1) span {
+            animation-delay: 0.3s;
+        }
+
+        .hero-title .line:nth-child(2) span {
+            animation-delay: 0.45s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin-top: 2rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out-expo) 0.8s forwards;
+        }
+
+        /* ============================================
+           SCROLL INDICATOR
+        ============================================ */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s var(--ease-out-expo) 1.2s forwards;
+        }
+
+        .scroll-indicator .line {
+            width: 60px;
+            height: 1px;
+            background: var(--text-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-indicator .line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            transform: translateX(-100%);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================
+           ARTWORK GRID SECTION
+        ============================================ */
+        .artwork-section {
+            padding: 8rem 4rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+        }
+
+        .section-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+        }
+
+        .artwork-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem 2rem;
+        }
+
+        .artwork-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .artwork-item:hover .artwork-overlay {
+            opacity: 1;
+        }
+
+        .artwork-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .artwork-item:hover .artwork-image {
+            transform: scale(1.05);
+        }
+
+        .artwork-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s var(--ease-out-expo);
+        }
+
+        .artwork-overlay h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .artwork-overlay p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+        }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            padding: 3rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ============================================
+           ANIMATIONS
+        ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scrollLine {
+            0%, 100% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Text reveal animation for section titles */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem 2rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+            }
+
+            .hero {
+                padding: 0 2rem;
+                padding-top: 5rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+            }
+
+            .artwork-section {
+                padding: 4rem 2rem;
+            }
+
+            .artwork-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            footer {
+                padding: 2rem;
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .scroll-indicator {
+                left: 2rem;
+                bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="logo.png" alt="PolkaSloth">
+                <h1>PolkaSloth</h1>
+            </a>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="Artwork.html">Artwork</a>
+            <a href="prototypes.html">Prototypes</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="hero-label">Portfolio Showcase</span>
+            <h1 class="hero-title">
+                <span class="line"><span>Artwork</span></span>
+                <span class="line"><span>PolkaSloth</span></span>
+            </h1>
+            <p class="hero-subtitle">
+                A curated collection of creative works blending artistry 
+                with innovative design thinking. Each piece tells a unique story.
+            </p>
+            
+            <div class="scroll-indicator">
+                <div class="line"></div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <section class="artwork-section">
+            <div class="section-header">
+                <h2 class="section-title reveal-text">Selected Works</h2>
+                <span class="section-count reveal-text">01 — 06</span>
+            </div>
+
+            <div class="artwork-grid">
+                <article class="artwork-item">
+                    <img src="artwork-1.jpg" alt="Artwork 1" class="artwork-image">
+                    <div class="artwork-overlay">
+                        <h3>Ember Dreams</h3>
+                        <p>Digital Illustration</p>
+                    </div>
+                </article>
+
+                <article class="artwork-item">
+                    <img src="artwork-2.jpg" alt="Artwork 2" class="artwork-image">
+                    <div class="artwork-overlay">
+                        <h3>Silent Echo</h3>
+                        <p>Character Design</p>
+                    </div>
+                </article>
+
+                <article class="artwork-item">
+                    <img src="artwork-3.jpg" alt="Artwork 3" class="artwork-image">
+                    <div class="artwork-overlay">
+                        <h3>Neon Horizons</h3>
+                        <p>Concept Art</p>
+                    </div>
+                </article>
+
+                <article class="artwork-item">
+                    <img src="artwork-4.jpg" alt="Artwork 4" class="artwork-image">
+                    <div class="artwork-overlay">
+                        <h3>Whispers</h3>
+                        <p>Mixed Media</p>
+                    </div>
+                </article>
+
+                <article class="artwork-item">
+                    <img src="artwork-5.jpg" alt="Artwork 5" class="artwork-image">
+                    <div class="artwork-overlay">
+                        <h3>Chromatic</h3>
+                        <p>3D Render</p>
+                    </div>
+                </article>
+
+                <article class="artwork-item">
+                    <img src="artwork-6.jpg" alt="Artwork 6" class="artwork-image">
+                    <div class="artwork-overlay">
+                        <h3>Flux State</h3>
+                        <p>Motion Graphics</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 PolkaSloth</p>
+        <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+            <a href="#">Behance</a>
+        </div>
+    </footer>
+
+    <script>
+        /* ============================================
+           CUSTOM CURSOR
+        ============================================ */
+        const cursor = document.querySelector(".cursor-dot");
+
+        let mouseX = 0;
+        let mouseY = 0;
+
+        let currentX = 0;
+        let currentY = 0;
+
+        window.addEventListener("mousemove", (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            const speed = 0.15;
+
+            currentX += (mouseX - currentX) * speed;
+            currentY += (mouseY - currentY) * speed;
+
+            cursor.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        /* ============================================
+           HOVER DETECTION
+        ============================================ */
+        const hoverTargets = "a, button, .artwork-item, .clickable-subheading, .subheading-link";
+
+        document.addEventListener("mouseover", (e) => {
+            if (e.target.closest(hoverTargets)) {
+                cursor.classList.add("is-hover");
+            }
+        });
+
+        document.addEventListener("mouseout", (e) => {
+            if (e.target.closest(hoverTargets)) {
+                cursor.classList.remove("is-hover");
+            }
+        });
+
+        /* ============================================
+           SCROLL REVEAL ANIMATION
+        ============================================ */
+        const revealElements = document.querySelectorAll('.reveal-text');
+
+        const revealOnScroll = () => {
+            revealElements.forEach((el, index) => {
+                const rect = el.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+
+                if (rect.top < windowHeight * 0.85) {
+                    setTimeout(() => {
+                        el.classList.add('visible');
+                    }, index * 100);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+    </script>
+</body>
+</html>

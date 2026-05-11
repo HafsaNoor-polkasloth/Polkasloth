@@ -1,0 +1,78 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>About - PolkaSloth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="cursor-dot"></div>
+<header>
+    <div class="logo-container">
+        <a href="index.html">
+            <img src="logo.png">
+            <h1>PolkaSloth</h1>
+        </a>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+       <a href="prototypes.html">Prototypes</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section>
+    <h2>About PolkaSloth</h2>
+</section>
+
+<footer>© 2026 PolkaSloth</footer>
+<script>
+const cursor = document.querySelector(".cursor-dot");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let currentX = 0;
+let currentY = 0;
+
+window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+// smooth follow
+function animateCursor() {
+    const speed = 0.18;
+
+    currentX += (mouseX - currentX) * speed;
+    currentY += (mouseY - currentY) * speed;
+
+    cursor.style.transform = `translate(${currentX}px, ${currentY}px)`;
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+/* =========================================================
+   HOVER DETECTION FOR CLICKABLE ELEMENTS
+========================================================= */
+
+// anything clickable = automatically detected
+const hoverTargets = "a, button, .clickable-subheading, .subheading-link, [onclick]";
+
+document.querySelectorAll(hoverTargets).forEach(el => {
+    el.addEventListener("mouseenter", () => {
+        cursor.classList.add("is-hover");
+    });
+
+    el.addEventListener("mouseleave", () => {
+        cursor.classList.remove("is-hover");
+    });
+});
+</script>
+</body>
+</html>
